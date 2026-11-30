@@ -1,0 +1,8 @@
+﻿pefile==2024.8.26
+oletools==0.60.2
+yara-x==1.25.0
+rich==15.0.0
+python-dotenv==1.2.4
+tkinterdnd2==0.7.0
+pytest==9.2.0
+pyinstaller==6.22.3

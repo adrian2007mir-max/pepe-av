@@ -1,0 +1,26 @@
+[project]
+name = "pepeav"
+version = "0.1.0"
+description = "Pepe AV: analizador de archivos local con confirmación en 3 filtros"
+requires-python = ">=3.14"
+dependencies = [
+    "pefile",
+    "oletools",
+    "yara-x",
+    "rich",
+    "python-dotenv",
+    "tkinterdnd2",  # arrastrar y soltar en la ventana
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+claude = ["anthropic"]  # solo si usas --proveedor anthropic
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore:Overlapped entries:UserWarning",
+    "ignore::pytest.PytestUnraisableExceptionWarning",  # tkinter libera variables desde otro hilo al cerrar
+]
